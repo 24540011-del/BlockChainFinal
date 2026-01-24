@@ -3,6 +3,22 @@ extends layout
 block content
   .container-fluid
     h1 #{__('Blockchain')}
+
+    // ===== Miner Balance UI =====
+    .row
+      .col-xs-12
+        .alert.alert-success
+          b 🪙 Miner fixed wallet:
+          |  SYSTEM → MINER
+          br
+          b Reward per block:
+          |  50 coins
+          br
+          b Miner Balance:
+          |  
+          span#minerBalance 0
+          |  coins
+
     .row.row-horizon
       - var blocks = []
       - blocks.push({block: 1, chain: 1, nonce: 11316, previous: '0000000000000000000000000000000000000000000000000000000000000000'})
@@ -21,6 +37,11 @@ block content
       setup(3, 1);
       setup(4, 1);
       setup(5, 1);
+
+      // init miner balance UI
+      if ($("#minerBalance").length) {
+        $("#minerBalance").text(0);
+      }
     });
 
     function getText(block, chain) {
@@ -42,6 +63,6 @@ block content
           setTimeout(function() {
               mine(block, chain, true);
               l.stop();
-            }, 250); // give UI time to update
+            }, 250);
         });
     }
