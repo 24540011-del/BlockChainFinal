@@ -12,13 +12,13 @@ var POW_PREFIX = "0011";
 // giới hạn nonce để tránh chạy quá lâu
 var maximumNonce = 2000000;
 
-/////////////////////////
-// helper functions
-/////////////////////////
+//tính mã băm SHA-256 từ dữ liệu của block 
+//sau đó trả về kết quả chuỗi string
 function sha256(block, chain) {
   return CryptoJS.SHA256(getText(block, chain)).toString();
 }
 
+//Kiểm tra hash có hợp lệ hay không
 function isValidHash(hash) {
   return hash.substr(0, POW_PREFIX.length) === POW_PREFIX;
 }
@@ -28,7 +28,7 @@ function updateMinerBalanceUI() {
     $("#minerBalance").text(minerBalance);
   }
 }
-
+//cập nhật trạng thái block trên UI
 function updateState(block, chain) {
   var hash = $('#block' + block + 'chain' + chain + 'hash').val();
 
@@ -58,9 +58,7 @@ function updateChain(block, chain) {
   }
 }
 
-/////////////////////////
 // mine function
-/////////////////////////
 function mine(block, chain, isChain) {
   for (var x = 0; x <= maximumNonce; x++) {
     $('#block' + block + 'chain' + chain + 'nonce').val(x);
